@@ -1,0 +1,256 @@
+/* Keep the eclipse at the same point in the painting and the light field.
+   Move the entire composition together when the intro stacks on phones. */
+.hero {
+  --night: #050a1c;
+  background: var(--paper);
+  position: relative;
+  isolation: isolate;
+}
+.sky {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+}
+.artwork {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 1817 / 866;
+  top: 0;
+  left: 72.75%;
+  transform: translateX(-72.75%);
+}
+.artwork picture, .artwork img, .orbits {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.orbits { mix-blend-mode: screen; }
+.orbits:not([width]) { visibility: hidden; }
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--night), transparent 11%, transparent 79%, var(--paper)),
+    linear-gradient(90deg, #05091c80, #060b203d 32%, transparent 56%);
+}
+.introduction {
+  min-height: clamp(35.5rem, 48.75vw, 53.5rem);
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-block: 4.25rem 8.5rem;
+}
+.intro-text { width: 56%; }
+.role { display: flex; align-items: center; gap: .9rem; letter-spacing: .18em; font-size: .8rem; }
+#name {
+  margin: 1rem 0 1.4rem -.04em;
+  font-size: clamp(4.4rem, 9.65vw, 9.25rem);
+  letter-spacing: -.042em;
+  line-height: 1;
+  color: #fcfbff;
+}
+#name em { letter-spacing: -.045em; color: #ddd2ff; }
+@supports (background-clip: text) {
+  @media screen and (forced-colors: none) {
+    #name em {
+      background: linear-gradient(125deg, #ffeedc 7%, #e3d7ff 58%, #c4c9ff);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+.intro-copy {
+  color: #d6dbef;
+  max-width: 24em;
+  font-size: clamp(1.04rem, 1.36vw, 1.26rem);
+  letter-spacing: -.015em;
+  line-height: 1.63;
+  text-wrap: pretty;
+}
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(1.6rem, 2.65vw, 2.6rem); margin-top: 2.15rem; }
+.button {
+  min-height: 3.25rem;
+  gap: .8rem;
+  padding: .9rem 1.55rem;
+  border: 1px solid #fff1e3db;
+  border-radius: 3rem;
+  background: linear-gradient(110deg, #fff0d5, #e3d8ff);
+  box-shadow: 0 4px 32px #ddbeff21, 0 1px 0 #fff7 inset;
+  color: #141128;
+  font-weight: 600;
+}
+.hero-links .button { min-height: 3.25rem; font-weight: 600; gap: 1.1rem; }
+.button:hover { transform: translateY(-2px); box-shadow: 0 6px 36px #ebcdff4d, 0 1px 0 white inset; }
+.sky-controls {
+  position: absolute;
+  right: 0;
+  bottom: 1.6rem;
+  display: flex;
+  align-items: center;
+  padding-inline: .1rem;
+  border: 1px solid #d2d4ff45;
+  border-radius: 3rem;
+  background-color: #07091c99;
+  color: #ebebff;
+}
+.sky-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color .25s, color .25s;
+}
+.sky-controls button:hover { background-color: #dcdaff1c; color: #fff1d5; }
+.sky-controls button:focus-visible { outline-offset: 1px; }
+.motion .icon-play, .paused .icon-pause { display: none; }
+.paused .icon-play { display: block; }
+
+@media (min-width: 112rem) {
+  .artwork {
+    left: calc(50% + 25.5rem);
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 89%, transparent 100%);
+  }
+}
+@container portfolio (max-width: 73em) {
+  .intro-copy { max-width: 25em; }
+}
+@container portfolio (max-width: 64em) {
+  .artwork { left: 74.5%; }
+  .sky::after {
+    background:
+      linear-gradient(180deg, var(--night), transparent 11% 80%, var(--paper)),
+      linear-gradient(90deg, #05091cb8 10%, #05091c8c 41%, transparent 66%);
+  }
+  .introduction { min-height: 32rem; padding-block: 4rem 6rem; }
+  .intro-text { width: 54%; }
+  .intro-copy { max-width: 23em; }
+  .role { font-size: .72rem; }
+  .hero-links { gap: 1.5rem; }
+}
+@container portfolio (max-width: 53em) {
+  .intro-copy { font-size: 1rem; max-width: min(21em, 41vw); }
+  .introduction { min-height: 29rem; padding-block: 3rem 5.5rem; }
+  #name { font-size: 9.35vw; }
+  .hero-links { margin-top: 1.75rem; gap: 1.2rem; }
+  .hero-links a { font-size: .86rem; }
+  .hero-links .button { gap: .75rem; padding-inline: 1.1rem; min-height: 3rem; }
+}
+@container portfolio (max-width: 45em) {
+  .hero { --scene: min(91vw, 30rem); }
+  @supports (height: 1svh) {
+    .hero { --scene: min(91vw, max(45svh, 66vw), 30rem); }
+  }
+  .sky { bottom: auto; height: var(--scene); }
+  .sky::after { background: linear-gradient(180deg, var(--night), transparent 11% 79%, var(--paper)); }
+  .artwork {
+    left: 50%;
+    top: 50%;
+    height: max(100%, min(88vw, var(--scene) * 1.1));
+    transform: translate(-72.75%, -50%);
+  }
+  .introduction { justify-content: center; text-align: center; padding-block: calc(var(--scene) + .2rem) 3.6rem; }
+  .intro-text { width: 100%; }
+  .role { font-size: .69rem; justify-content: center; gap: .7rem; letter-spacing: .14em; }
+  .ornament::after, .role::after { content: ""; width: 1.35rem; height: 1px; background: currentColor; opacity: .7; }
+  .ornament .icon { display: none; }
+  #name { margin: .75rem 0 1rem; font-size: clamp(3.4rem, 18vw, 5.7rem); }
+  .intro-copy { font-size: 1rem; max-width: 25rem; line-height: 1.6; margin-inline: auto; text-wrap: balance; }
+  .hero-links { gap: .65rem 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1.65rem; }
+  .hero-links .button { padding-inline: 1.25rem; }
+  .sky-controls { top: calc(var(--scene) - 3.7rem); bottom: auto; right: -.25rem; }
+}
+@container portfolio (min-width: 31em) and (max-width: 45em) {
+  .artwork { mask-image: radial-gradient(27.25% 95% at 72.75% 51%, #000 76%, transparent); }
+  .hero-links { margin-top: 1.25rem; }
+}
+@container portfolio (max-width: 25em) {
+  .hero-links { gap: .6rem 1.1rem; }
+  .hero-links .button { padding-inline: 1rem; gap: .5rem; }
+  .hero-links a { font-size: .82rem; }
+}
+@container portfolio (max-width: 22em) {
+  .hero-links { gap: .35rem .95rem; }
+  .hero-links a { gap: .3rem; }
+  .hero-links .button { padding-inline: .8rem; }
+}
+@container portfolio (max-width: 18em) {
+  .ornament, .role::after { display: none; }
+  #name { font-size: min(3rem, 23vw); }
+  .hero-links { display: flex; flex-direction: column; }
+}
+/* Keep the name in view in compact portrait and landscape viewports. */
+@media screen and (max-height: 42em) {
+  @container portfolio (width < 34em) {
+    .bar { min-height: 3.85rem; padding-block: .5rem; }
+    #name { margin-block: .5rem .8rem; }
+    .intro-copy { font-size: .94rem; line-height: 1.5; }
+    .hero-links { margin-top: 1.1rem; }
+    .hero-links .button { min-height: 44px; padding-block: .75rem; }
+  }
+}
+@media screen and (min-aspect-ratio: 4/5) and (max-width: 46em), screen and (orientation: landscape) and (max-height: 32em) {
+  @container portfolio (min-width: 34em) and (max-width: 64em) {
+    .bar { min-height: 3.85rem; padding-block: .5rem; }
+    .sky { height: auto; bottom: 0; }
+    .sky::after {
+      background:
+        linear-gradient(180deg, var(--night), transparent 11% 80%, var(--paper)),
+        linear-gradient(90deg, #05091cd9 18%, #05091c91 43%, transparent 66%);
+    }
+    .artwork {
+      left: 76%;
+      top: 50%;
+      height: max(100%, 43vw);
+      transform: translate(-72.75%, -50%);
+      mask-image: none;
+    }
+    .introduction { min-height: max(19.5rem, 41vw); padding-block: 1.35rem 2.25rem; justify-content: flex-start; text-align: left; }
+    .intro-text { width: 54%; }
+    .role { justify-content: flex-start; font-size: .68rem; gap: .6rem; letter-spacing: .12em; }
+    .role::after { display: none; }
+    #name { font-size: 8.95vw; margin: .65rem 0 1rem -.04em; }
+    .intro-copy { margin-inline: 0; font-size: .94rem; max-width: min(24em, 42vw); line-height: 1.5; text-wrap: pretty; }
+    .hero-links { margin-top: 1.15rem; gap: .35rem clamp(.65rem, 2vw, 1.1rem); justify-content: flex-start; }
+    .hero-links a { min-height: 44px; font-size: .82rem; gap: .42rem; }
+    .hero-links .button { min-height: 44px; padding: .7rem .85rem; gap: .55rem; }
+    .sky-controls { top: auto; bottom: .5rem; right: -.6rem; }
+  }
+}
+@media screen and (max-height: 22em) and (orientation: landscape) {
+  @container portfolio (max-width: 64em) {
+    .bar { min-height: 3.4rem; padding-block: .3rem; }
+    .introduction { min-height: max(16rem, 37vw); padding-block: 1rem 1.6rem; }
+    #name { margin-block: .5rem .75rem; }
+    .intro-copy { font-size: .9rem; line-height: 1.45; }
+    .hero-links { margin-top: .85rem; }
+    .sky-controls { bottom: .9rem; }
+  }
+}
+@media screen and (max-height: 36em) and (min-aspect-ratio: 4/5), screen and (max-height: 34em) {
+  @container portfolio (width < 34em) {
+    .sky { top: auto; bottom: 0; background: var(--paper); }
+    .sky::after { background: linear-gradient(180deg, var(--paper), transparent 11% 79%, var(--paper)); }
+    .introduction { padding-block: .8rem calc(var(--scene) + 1rem); min-height: auto; }
+    .sky-controls { top: auto; bottom: 1rem; }
+  }
+}
+@supports not (container-type: inline-size) {
+  @media screen and (max-width: 60rem) {
+    .intro-text { width: 100%; }
+    .sky { opacity: .2; }
+    #name { font-size: 14vw; }
+    .role { font-size: .7rem; }
+  }
+}
+@media (forced-colors: active) {
+  .sky, .sky-controls, .ornament, .role::after { display: none; }
+  .introduction { padding-block: 4rem; min-height: 0; }
+  .button { border: 1px solid ButtonText; }
+}

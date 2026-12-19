@@ -34,8 +34,7 @@
 
   // Only collapse the examples once the controls work. With no script,
   // both sequences are plain ordered lists, like the print version.
-  const example = document.querySelector(".example");
-  if (example) {
+  function enableExample(example) {
     const selector = example.querySelector("fieldset");
     const states = example.querySelectorAll(".example-state");
     function showScenario() {
@@ -49,24 +48,7 @@
     example.classList.add("interactive");
   }
 
-  const toggle = document.querySelector(".motion");
-  if (toggle) {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const hero = document.querySelector(".hero");
-    function motionPreference() {
-      toggle.hidden = reduce.matches;
-      hero.classList.toggle("moving", !reduce.matches);
-    }
-    toggle.addEventListener("click", () => {
-      const label = hero.classList.toggle("paused") ? "Play sky animation" : "Pause sky animation";
-      toggle.setAttribute("aria-label", label);
-      toggle.title = label;
-    });
-    reduce.addEventListener("change", motionPreference);
-    motionPreference();
-  }
-
-  if (document.body.classList.contains("home")) {
+  function trackSections() {
     const links = Array.from(nav.querySelectorAll("a"));
     const items = links.map(link => document.querySelector(link.hash));
     let current = 0;
@@ -90,4 +72,12 @@
     window.addEventListener("resize", queueUpdate);
     indicateSection();
   }
+
+  // The menu is ready before the hero is laid out. Other controls need
+  // the project examples and section destinations farther down the page.
+  document.addEventListener("DOMContentLoaded", () => {
+    const example = document.querySelector(".example");
+    if (example) enableExample(example);
+    if (document.body.classList.contains("home")) trackSections();
+  });
 })();
