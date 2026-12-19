@@ -1,14 +1,184 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-CA">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homelab Offsite Backup</title>
-<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;line-height:1.6;color:#222}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070918">
+  <meta name="description" content="Jaden Chang’s software portfolio and résumé. Explore full-stack applications, AI tools, distributed systems, work experience and education.">
+  <meta name="referrer" content="no-referrer">
+  <title>Jaden Chang | Application Developer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
-<body>
-<h1>Homelab Offsite Backup</h1>
-<p>Homelab Offsite Backup is a private tool that copies the site owner's own files to their own Google Drive for safekeeping. It isn't offered to the public.</p>
-<p><a href="/privacy.html">Privacy policy</a></p>
+<body id="overview" class="home">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="monogram" href="#overview" aria-label="Jaden Chang, home"><img src="assets/mark.svg" width="62" height="44" alt=""></a>
+      <button type="button" class="menu" aria-controls="primary" aria-expanded="false" hidden>
+        <svg class="icon icon-menu" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg><span class="sr">Menu</span>
+      </button>
+      <nav class="nav" id="primary" aria-label="Main">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+      </nav>
+      <a class="download" href="Jaden-Chang-Resume.pdf" download>Résumé <span class="sr">(download PDF)</span><svg class="icon icon-download" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="name">
+      <div class="sky" aria-hidden="true">
+        <div class="artwork">
+          <img src="assets/art/wing.webp" srcset="assets/art/wing-small.webp 1100w, assets/art/wing.webp 1774w" sizes="(max-width: 720px) 190vw, (min-width: 1600px) 1550px, 100vw" alt="" fetchpriority="high" width="1774" height="887">
+          <div class="starlight">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+      <div class="wrap introduction">
+        <div class="intro-text">
+          <p class="role eyebrow"><span class="ornament" aria-hidden="true"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg></span>Application Developer</p>
+          <h1 id="name">Jaden <em>Chang</em></h1>
+          <p class="intro-copy">I build full-stack apps and AI tools. Lately, I’ve been teaching my homelab when to fix itself and when to ask for help.</p>
+          <div class="hero-links">
+            <a class="button" href="#projects">View projects <svg class="icon icon-down" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6.5-6.5L12 20l6.5-6.5"/></svg></a>
+            <a class="text-link" href="#experience">Experience <svg class="icon icon-downright" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M6 19h13V6"/></svg></a>
+          </div>
+        </div>
+        <button type="button" class="motion" aria-label="Pause sky animation" title="Pause sky animation" hidden><svg class="icon icon-pause" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5v13m7-13v13" stroke-width="2.5"/></svg><svg class="icon icon-play" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8 19 12 7 19.2Z" fill="currentColor" stroke-width="1.5"/></svg></button>
+      </div>
+    </section>
+
+    <section class="wrap page-section projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <span class="index" aria-hidden="true">01</span>
+        <h2 id="projects-title">Selected <em>projects</em></h2>
+        <span class="filament" aria-hidden="true"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg></span>
+      </div>
+      <ul class="project-grid" role="list">
+        <li>
+          <article class="project ice">
+            <div class="project-art"><img src="assets/art/invest.webp" alt="" width="1120" height="560" decoding="async" loading="lazy"></div>
+            <div class="project-body">
+              <p class="eyebrow">Full-stack development</p>
+              <h3><a href="simply-invest.html">Simply Invest <svg class="icon icon-next" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p class="project-description">A stock research app that brings company filings, price history and plain-language explanations together.</p>
+              <ul class="tools" role="list"><li>TypeScript</li><li>React</li><li>PostgreSQL</li></ul>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="project violet">
+            <div class="project-art"><img src="assets/art/lab.webp" alt="" width="1120" height="560" decoding="async" loading="lazy"></div>
+            <div class="project-body">
+              <p class="eyebrow">Infrastructure &amp; AI</p>
+              <h3><a href="homelab.html">Homelab &amp; AI agents <svg class="icon icon-next" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p class="project-description">A private system that routes jobs to AI agents, checks service health and recovers from common failures.</p>
+              <ul class="tools" role="list"><li>PowerShell</li><li>Next.js</li><li>Automation</li></ul>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="project amber">
+            <div class="project-art"><img src="assets/art/drone.webp" alt="" width="1120" height="560" decoding="async" loading="lazy"></div>
+            <div class="project-body">
+              <p class="eyebrow">Distributed systems</p>
+              <h3><a href="fire-simulation.html">Fire response simulator <svg class="icon icon-next" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+              <p class="project-description">A distributed simulation of firefighting drones. I tested how the system handles lost or corrupted messages.</p>
+              <ul class="tools" role="list"><li>Java</li><li>UDP</li><li>JUnit</li></ul>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap page-section experience" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <span class="index" aria-hidden="true">02</span>
+        <h2 id="experience-title">Experience</h2>
+        <span class="filament" aria-hidden="true"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg></span>
+      </div>
+      <ol class="timeline" role="list">
+        <li>
+          <p class="date"><time datetime="2026-10">Oct 2026</time> to present</p>
+          <div class="entry">
+            <h3>Application Developer</h3>
+            <p class="org">Richards-Wilcox</p>
+          </div>
+        </li>
+        <li>
+          <p class="date"><time datetime="2025-05">May 2025</time> to <time datetime="2025-08">Aug 2025</time></p>
+          <div class="entry">
+            <h3>Data Science / Software Developer <span class="coop">Co-op</span></h3>
+            <p class="org">Department of National Defence · Defence AI Centre</p>
+            <p>Built Python features for a chatbot that retrieves relevant documents before answering questions. Developed a pipeline to fine-tune optical character recognition (OCR) models.</p>
+          </div>
+        </li>
+        <li>
+          <p class="date"><time datetime="2024-09">Sep 2024</time> to <time datetime="2025-04">Apr 2025</time></p>
+          <div class="entry">
+            <h3>Software Developer <span class="coop">Co-op</span></h3>
+            <p class="org">Giatec Scientific · SmartMix</p>
+            <p>Built features across the React interface and Node.js services, tuned PostgreSQL queries and added end-to-end tests with Cypress and Jenkins.</p>
+          </div>
+        </li>
+        <li>
+          <p class="date"><time datetime="2021-05">May 2021</time> to <time datetime="2021-08">Aug 2021</time></p>
+          <div class="entry">
+            <h3>AI Researcher <span class="coop">Co-op</span></h3>
+            <p class="org">Microsoft &amp; University of Waterloo research partnership</p>
+            <p>Contributed to an Azure pipeline for machine learning experiments. Ran tests and compared results across runs to detect regressions.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="skill-strip">
+        <h3>Technical skills</h3>
+        <dl>
+          <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, SQL, C++, C#</dd></div>
+          <div><dt>Web &amp; data</dt><dd>React, Next.js, Node.js, Express, PostgreSQL</dd></div>
+          <div><dt>AI &amp; infrastructure</dt><dd>PyTorch, Azure, Docker, PowerShell, Git, Playwright</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap page-section education" id="education" aria-labelledby="education-title">
+      <div class="section-heading">
+        <span class="index" aria-hidden="true">03</span>
+        <h2 id="education-title">Education</h2>
+        <span class="filament" aria-hidden="true"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg></span>
+      </div>
+      <ul class="schools" role="list">
+        <li>
+          <div class="school-icon" aria-hidden="true"><svg class="icon icon-college" aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v6.8Q12 21 18 16.8V10M22 8v8"/></svg></div>
+          <div>
+            <h3>Carleton University</h3>
+            <p>Bachelor of Computer Science, Honours Co-op <br>Software Engineering stream</p>
+            <p class="date">Graduated <time datetime="2026-04">April 2026</time></p>
+          </div>
+        </li>
+        <li>
+          <div class="school-icon" aria-hidden="true"><svg class="icon icon-college" aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v6.8Q12 21 18 16.8V10M22 8v8"/></svg></div>
+          <div>
+            <h3>University of Waterloo</h3>
+            <p>Bachelor of Applied Science (BASc) <br>Chemical Engineering</p>
+            <p class="date"><time datetime="2020">2020</time> to <time datetime="2022">2022</time></p>
+          </div>
+        </li>
+      </ul>
+      <div class="resume-row">
+        <a class="button" href="Jaden-Chang-Resume.pdf" download><svg class="icon icon-download" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg> Download résumé <span>PDF</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="signature"><a href="#overview" aria-label="Jaden Chang, home"><img src="assets/mark.svg" width="62" height="44" alt=""></a><span>© 2026 Jaden Chang</span></div>
+      <a class="top-link" href="#overview">Back to top <svg class="icon icon-up" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6.5 6.5L12 4l6.5 6.5"/></svg></a>
+      <p class="policy-link">Homelab Offsite Backup is a private tool. <a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </footer>
 </body>
 </html>

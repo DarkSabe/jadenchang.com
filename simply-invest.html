@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070918">
+  <meta name="description" content="A stock research app that brings company filings, price history and plain-language explanations together.">
+  <meta name="referrer" content="no-referrer">
+  <title>Simply Invest | Jaden Chang</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="overview" class="study">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="monogram" href="index.html#overview" aria-label="Jaden Chang, home"><img src="assets/mark.svg" width="62" height="44" alt=""></a>
+      <button type="button" class="menu" aria-controls="primary" aria-expanded="false" hidden>
+        <svg class="icon icon-menu" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg><span class="sr">Menu</span>
+      </button>
+      <nav class="nav" id="primary" aria-label="Main">
+        <a href="index.html#overview">Overview</a>
+        <a href="index.html#projects" aria-current="page">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#education">Education</a>
+      </nav>
+      <a class="download" href="Jaden-Chang-Resume.pdf" download>Résumé <span class="sr">(download PDF)</span><svg class="icon icon-download" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg></a>
+    </div>
+  </header>
+  <main id="main" class="case wrap ice" tabindex="-1">
+    <a class="back-link" href="index.html#projects"><svg class="icon icon-back" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All projects</a>
+    <div class="case-hero">
+      <div>
+        <p class="eyebrow">Personal project · Full stack</p>
+        <h1>Simply <em>Invest</em></h1>
+        <p class="lede">I wanted to read a company’s filings, see its price history and look up an unfamiliar metric without losing my place. I built Simply Invest to put those tasks in one view.</p>
+        <ul class="tools" role="list"><li>TypeScript</li><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+      </div>
+      <img src="assets/art/invest.webp" alt="" width="1120" height="560" fetchpriority="high">
+    </div>
+    <div class="case-story">
+      <section>
+        <h2>One interface, several sources</h2>
+        <p>I kept the React interface independent of each data provider. A TypeScript adapter turns each response into a common set of types. Contract tests check that each adapter still returns what the app expects.</p>
+        <p>An Express API uses PostgreSQL to cache responses and track request limits. AI-generated explanations help put financial terms into plain English.</p>
+      </section>
+      <section>
+        <h2>When a retry can’t help</h2>
+        <p>The background refresh treated some unavailable data like a temporary outage. Every 15 minutes, it would ask for the same statements again. Each attempt used a request that could have gone to a different company.</p>
+        <p>I changed how the app handles a known gap in coverage. It waits a day before trying again and skips requests that don’t apply to the type of fund being researched.</p>
+      </section>
+    </div>
+    <section class="example" aria-labelledby="example-title">
+      <div class="example-controls">
+        <div>
+          <h2 id="example-title">What happens to a missing statement?</h2>
+          <p>Follow three scheduled checks for a statement the provider doesn’t cover.</p>
+        </div>
+        <fieldset hidden>
+          <legend class="sr">Choose a scenario</legend>
+          <div class="switch">
+              <label><input type="radio" name="scenario" value="example-0" checked><span>Before</span></label>
+              <label><input type="radio" name="scenario" value="example-1"><span>After</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="scenarios" aria-live="polite" aria-atomic="true">
+          <div class="example-state" id="example-0">
+            <h3>Original behaviour</h3>
+            <ol role="list">
+              <li>
+                <p class="step">First check</p>
+                <p class="action">Request sent</p>
+                <p>The provider can’t supply the statement.</p>
+              </li>
+              <li>
+                <p class="step">15 minutes later</p>
+                <p class="action">Request repeated</p>
+                <p>The response hasn’t changed.</p>
+              </li>
+              <li>
+                <p class="step">30 minutes later</p>
+                <p class="action">Another retry</p>
+                <p>Three calls have returned no new data.</p>
+              </li>
+            </ol>
+            <p class="result"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg> <span>Each refresh repeats the same request.</span></p>
+          </div>
+          <div class="example-state" id="example-1">
+            <h3>Revised behaviour</h3>
+            <ol role="list">
+              <li>
+                <p class="step">First check</p>
+                <p class="action">Request sent</p>
+                <p>The app recognises the gap in coverage.</p>
+              </li>
+              <li>
+                <p class="step">15 minutes later</p>
+                <p class="action">Request skipped</p>
+                <p>The wait period is still active.</p>
+              </li>
+              <li>
+                <p class="step">30 minutes later</p>
+                <p class="action">Still waiting</p>
+                <p>The next attempt is due the following day.</p>
+              </li>
+            </ol>
+            <p class="result"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg> <span>One call is enough to identify the gap. Other data can still refresh.</span></p>
+          </div>
+      </div>
+    </section>
+    <nav aria-label="More projects" class="case-next">
+      <a class="back-link" href="index.html#projects"><svg class="icon icon-back" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All projects</a>
+      <a class="next-link" href="homelab.html"><span class="eyebrow">Next project</span><span>Homelab &amp; AI agents <svg class="icon icon-arrow" aria-hidden="true" focusable="false" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span></a>
+    </nav>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="signature"><a href="index.html#overview" aria-label="Jaden Chang, home"><img src="assets/mark.svg" width="62" height="44" alt=""></a><span>© 2026 Jaden Chang</span></div>
+      <a class="top-link" href="#overview">Back to top <svg class="icon icon-up" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6.5 6.5L12 4l6.5 6.5"/></svg></a>
+      <p class="policy-link">Homelab Offsite Backup is a private tool. <a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

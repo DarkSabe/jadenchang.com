@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070918">
+  <meta name="description" content="A distributed simulation of firefighting drones and a test of how it handles lost or corrupted messages.">
+  <meta name="referrer" content="no-referrer">
+  <title>Fire response simulator | Jaden Chang</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="overview" class="study">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="monogram" href="index.html#overview" aria-label="Jaden Chang, home"><img src="assets/mark.svg" width="62" height="44" alt=""></a>
+      <button type="button" class="menu" aria-controls="primary" aria-expanded="false" hidden>
+        <svg class="icon icon-menu" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg><span class="sr">Menu</span>
+      </button>
+      <nav class="nav" id="primary" aria-label="Main">
+        <a href="index.html#overview">Overview</a>
+        <a href="index.html#projects" aria-current="page">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#education">Education</a>
+      </nav>
+      <a class="download" href="Jaden-Chang-Resume.pdf" download>Résumé <span class="sr">(download PDF)</span><svg class="icon icon-download" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg></a>
+    </div>
+  </header>
+  <main id="main" class="case wrap amber" tabindex="-1">
+    <a class="back-link" href="index.html#projects"><svg class="icon icon-back" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All projects</a>
+    <div class="case-hero">
+      <div>
+        <p class="eyebrow">Team project · Carleton University</p>
+        <h1>Fire response <em>simulator</em></h1>
+        <p class="lede">Our team built a Java simulation that dispatches drones to fight fires. I worked on the failures, from damaged messages to a fire that kept coming back after the drone put it out.</p>
+        <ul class="tools" role="list"><li>Java</li><li>UDP</li><li>CRC32</li><li>JUnit</li></ul>
+      </div>
+      <img src="assets/art/drone.webp" alt="" width="1120" height="560" fetchpriority="high">
+    </div>
+    <div class="case-story">
+      <section>
+        <h2>Testing a bad message</h2>
+        <p>Separate processes report fires, schedule responses and fly simulated drones. They exchange messages over UDP and use state machines to keep track of each incident.</p>
+        <p>I added a way to inject corrupted packets and a CRC32 checksum so the scheduler could detect a damaged update, log it and ignore it. I wrote 11 JUnit tests and a 30-event stress scenario split into five waves.</p>
+      </section>
+      <section>
+        <h2>The fire that wouldn’t stay out</h2>
+        <p>The scheduler used the change in a drone’s water level to tell whether it had fought a fire. It checked the tank after the drone had refilled. A full tank at the start and a full tank at the end looked like no water had been used.</p>
+        <p>I moved that check to the moment the drone finished fighting the fire, before the refill. The scheduler could then close the incident instead of putting it back in the queue.</p>
+      </section>
+    </div>
+    <section class="example" aria-labelledby="example-title">
+      <div class="example-controls">
+        <div>
+          <h2 id="example-title">When should the scheduler check?</h2>
+          <p>In this simplified run, one simulated drone empties its tank and puts out a fire.</p>
+        </div>
+        <fieldset hidden>
+          <legend class="sr">Choose a scenario</legend>
+          <div class="switch">
+              <label><input type="radio" name="scenario" value="example-0" checked><span>Before</span></label>
+              <label><input type="radio" name="scenario" value="example-1"><span>After</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="scenarios" aria-live="polite" aria-atomic="true">
+          <div class="example-state" id="example-0">
+            <h3>Original sequence</h3>
+            <ol role="list">
+              <li>
+                <p class="step">01 · Respond</p>
+                <p class="action">Use the water</p>
+                <p>The drone starts full and empties its tank.</p>
+              </li>
+              <li>
+                <p class="step">02 · Refill</p>
+                <p class="action">Restore the level</p>
+                <p>The tank is full again.</p>
+              </li>
+              <li>
+                <p class="step">03 · Check</p>
+                <p class="action">No change detected</p>
+                <p>Both readings show a full tank.</p>
+              </li>
+            </ol>
+            <p class="result"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg> <span>The scheduler sends the same fire back to the queue.</span></p>
+          </div>
+          <div class="example-state" id="example-1">
+            <h3>Corrected sequence</h3>
+            <ol role="list">
+              <li>
+                <p class="step">01 · Respond</p>
+                <p class="action">Use the water</p>
+                <p>The drone starts full and empties its tank.</p>
+              </li>
+              <li>
+                <p class="step">02 · Check</p>
+                <p class="action">Water use recorded</p>
+                <p>The empty tank shows that the drone used its water.</p>
+              </li>
+              <li>
+                <p class="step">03 · Refill</p>
+                <p class="action">Restore the level</p>
+                <p>The drone is ready for the next assignment.</p>
+              </li>
+            </ol>
+            <p class="result"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg> <span>The scheduler closes the extinguished fire before the drone refills.</span></p>
+          </div>
+      </div>
+    </section>
+    <nav aria-label="More projects" class="case-next">
+      <a class="back-link" href="index.html#projects"><svg class="icon icon-back" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All projects</a>
+      <a class="next-link" href="simply-invest.html"><span class="eyebrow">Next project</span><span>Simply Invest <svg class="icon icon-arrow" aria-hidden="true" focusable="false" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span></a>
+    </nav>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="signature"><a href="index.html#overview" aria-label="Jaden Chang, home"><img src="assets/mark.svg" width="62" height="44" alt=""></a><span>© 2026 Jaden Chang</span></div>
+      <a class="top-link" href="#overview">Back to top <svg class="icon icon-up" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6.5 6.5L12 4l6.5 6.5"/></svg></a>
+      <p class="policy-link">Homelab Offsite Backup is a private tool. <a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </footer>
+</body>
+</html>

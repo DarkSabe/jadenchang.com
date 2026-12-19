@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070918">
+  <meta name="description" content="A private system that routes jobs to AI agents, checks service health and recovers from common failures.">
+  <meta name="referrer" content="no-referrer">
+  <title>Homelab &amp; AI agents | Jaden Chang</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="overview" class="study">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="monogram" href="index.html#overview" aria-label="Jaden Chang, home"><img src="assets/mark.svg" width="62" height="44" alt=""></a>
+      <button type="button" class="menu" aria-controls="primary" aria-expanded="false" hidden>
+        <svg class="icon icon-menu" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg><span class="sr">Menu</span>
+      </button>
+      <nav class="nav" id="primary" aria-label="Main">
+        <a href="index.html#overview">Overview</a>
+        <a href="index.html#projects" aria-current="page">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#education">Education</a>
+      </nav>
+      <a class="download" href="Jaden-Chang-Resume.pdf" download>Résumé <span class="sr">(download PDF)</span><svg class="icon icon-download" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg></a>
+    </div>
+  </header>
+  <main id="main" class="case wrap violet" tabindex="-1">
+    <a class="back-link" href="index.html#projects"><svg class="icon icon-back" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All projects</a>
+    <div class="case-hero">
+      <div>
+        <p class="eyebrow">Personal project · Infrastructure</p>
+        <h1>Homelab <em>&amp; AI agents</em></h1>
+        <p class="lede">I wanted to give an AI agent a job, see what it did and know when a service needed my attention. I built a routing system, a private dashboard and a set of recovery scripts.</p>
+        <ul class="tools" role="list"><li>PowerShell</li><li>Next.js</li><li>TypeScript</li><li>Monitoring</li></ul>
+      </div>
+      <img src="assets/art/lab.webp" alt="" width="1120" height="560" fetchpriority="high">
+    </div>
+    <div class="case-story">
+      <section>
+        <h2>Giving each job an owner</h2>
+        <p>An agent bus reads a task, checks which agents can handle it and sends it to the right queue. Each agent has a profile with its capabilities, limits and approval rules. A result comes back with the job’s status and a short report.</p>
+        <p>Halo handles requests and brings approval questions back to me. Sanctuary, my private Next.js dashboard, gives me a visual map of the agents, services and tools I use.</p>
+      </section>
+      <section>
+        <h2>Knowing when to stop</h2>
+        <p>Medic is a PowerShell service monitor. It checks dependencies first, spaces out recovery attempts and stops after repeated failures. These decisions follow rules, so a routine restart doesn’t need an AI model.</p>
+        <p>I test my backups by restoring them. In one drill, I recovered versioned files and a PostgreSQL database in a separate environment so the live services could keep running.</p>
+      </section>
+    </div>
+    <section class="example" aria-labelledby="example-title">
+      <div class="example-controls">
+        <div>
+          <h2 id="example-title">Should this service restart?</h2>
+          <p>Compare two ways a routine service check can end. These examples run entirely on this page.</p>
+        </div>
+        <fieldset hidden>
+          <legend class="sr">Choose a scenario</legend>
+          <div class="switch">
+              <label><input type="radio" name="scenario" value="example-0" checked><span>First failure</span></label>
+              <label><input type="radio" name="scenario" value="example-1"><span>Repeated failure</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="scenarios" aria-live="polite" aria-atomic="true">
+          <div class="example-state" id="example-0">
+            <h3>First failure</h3>
+            <ol role="list">
+              <li>
+                <p class="step">Check</p>
+                <p class="action">Service down</p>
+                <p>A health check has failed.</p>
+              </li>
+              <li>
+                <p class="step">Decide</p>
+                <p class="action">Recovery allowed</p>
+                <p>Dependencies are up and the attempt limit hasn’t been reached.</p>
+              </li>
+              <li>
+                <p class="step">Act</p>
+                <p class="action">Restart and check</p>
+                <p>Run the approved fix and check whether it worked.</p>
+              </li>
+            </ol>
+            <p class="result"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg> <span>Medic can handle this failure without asking me to intervene.</span></p>
+          </div>
+          <div class="example-state" id="example-1">
+            <h3>Repeated failure</h3>
+            <ol role="list">
+              <li>
+                <p class="step">Check</p>
+                <p class="action">Service down again</p>
+                <p>The same problem keeps coming back.</p>
+              </li>
+              <li>
+                <p class="step">Decide</p>
+                <p class="action">Limit reached</p>
+                <p>Another restart would keep the cycle going.</p>
+              </li>
+              <li>
+                <p class="step">Act</p>
+                <p class="action">Stop and alert</p>
+                <p>Pause recovery for the service and ask for a human review.</p>
+              </li>
+            </ol>
+            <p class="result"><svg class="icon icon-spark" aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 0C13 9 14 10 24 12C14 13.5 13 15 12 24C11 15 10 13.5 0 12C10 10 11 9 12 0Z"/></svg> <span>The script stops trying before a string of failures turns into an endless restart loop.</span></p>
+          </div>
+      </div>
+    </section>
+    <nav aria-label="More projects" class="case-next">
+      <a class="back-link" href="index.html#projects"><svg class="icon icon-back" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All projects</a>
+      <a class="next-link" href="fire-simulation.html"><span class="eyebrow">Next project</span><span>Fire response simulator <svg class="icon icon-arrow" aria-hidden="true" focusable="false" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span></a>
+    </nav>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div class="signature"><a href="index.html#overview" aria-label="Jaden Chang, home"><img src="assets/mark.svg" width="62" height="44" alt=""></a><span>© 2026 Jaden Chang</span></div>
+      <a class="top-link" href="#overview">Back to top <svg class="icon icon-up" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6.5 6.5L12 4l6.5 6.5"/></svg></a>
+      <p class="policy-link">Homelab Offsite Backup is a private tool. <a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </footer>
+</body>
+</html>
