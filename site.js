@@ -81,3 +81,23 @@
     if (document.body.classList.contains("home")) trackSections();
   });
 })();
+
+// Resume is not published yet: the buttons stay, but they only show a note.
+(() => {
+  "use strict";
+  const buttons = document.querySelectorAll("[data-resume]");
+  if (!buttons.length) return;
+  const note = document.createElement("div");
+  note.className = "resume-note";
+  note.setAttribute("role", "status");
+  document.body.appendChild(note);
+  let timer;
+  buttons.forEach(button => button.addEventListener("click", event => {
+    event.preventDefault();
+    note.textContent = "";
+    requestAnimationFrame(() => { note.textContent = "Resume coming soon"; });
+    note.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => note.classList.remove("show"), 3500);
+  }));
+})();

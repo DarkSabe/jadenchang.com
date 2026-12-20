@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="560" viewBox="0 0 560 280">
+  <title>Fire response simulator, a drone route to a fire on a contour map</title>
+  <defs>
+    <radialGradient id="sky" cx=".66" cy=".39" r=".72">
+      <stop stop-color="#853931"/><stop offset=".47" stop-color="#3c2131"/><stop offset="1" stop-color="#111127"/>
+    </radialGradient>
+    <radialGradient id="heat">
+      <stop stop-color="#ff7037"/><stop offset="1" stop-color="#fe560f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" x="28" y="0" patternUnits="userSpaceOnUse">
+      <path d="M0 56V0H56" fill="none" stroke="#f5af9e" stroke-opacity=".2" stroke-width="1.4"/>
+      <path d="M0 5V0H5M56 51v5h-5" fill="none" stroke="#ffddd3" stroke-opacity=".56" stroke-width="2"/>
+    </pattern>
+    <path id="ridge" vector-effect="non-scaling-stroke" d="M-73 16C-78-19-37-26-28-51S9-86 30-60 37-30 70-18 91 30 55 35 21 70-15 59-21 34-44 34Q-70 36-73 16Z"/>
+    <g id="peak" fill="#fc8655" fill-opacity=".042" stroke="#ff9e6e">
+      <use xlink:href="#ridge" transform="scale(2.38)" stroke-opacity=".36"/>
+      <use xlink:href="#ridge" transform="scale(2.17)" stroke-opacity=".26"/>
+      <use xlink:href="#ridge" transform="scale(1.98)" stroke-opacity=".3"/>
+      <use xlink:href="#ridge" transform="scale(1.79)" stroke-opacity=".36"/>
+      <use xlink:href="#ridge" transform="scale(1.6)" stroke-opacity=".7" stroke-width="1.6"/>
+      <use xlink:href="#ridge" transform="scale(1.42)" stroke-opacity=".42"/>
+      <use xlink:href="#ridge" transform="scale(1.25)" stroke-opacity=".49"/>
+      <use xlink:href="#ridge" transform="scale(1.08)" stroke-opacity=".54"/>
+      <use xlink:href="#ridge" transform="scale(.92)" stroke-opacity=".9" stroke-width="1.6"/>
+      <use xlink:href="#ridge" transform="scale(.76)" stroke-opacity=".58"/>
+      <use xlink:href="#ridge" transform="scale(.6)" stroke-opacity=".6"/>
+      <use xlink:href="#ridge" transform="scale(.43)" stroke-opacity=".8"/>
+      <use xlink:href="#ridge" transform="scale(.26)" stroke-opacity=".9"/>
+    </g>
+    <g id="rotor">
+      <circle r="18" stroke="#ffd2ae" stroke-width="2" fill="#351d30" fill-opacity=".87"/>
+      <path d="M-18 0A18 18 0 0 1 0-18M18 0A18 18 0 0 1 0 18" fill="none" stroke="#fff1d7" stroke-width="4"/>
+      <circle r="5.5" fill="#fff0d6"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H560V280H0Z"/>
+  <use xlink:href="#peak" transform="translate(45 -2) rotate(28) scale(1.12 .88)" opacity=".64"/>
+  <use xlink:href="#peak" transform="translate(129 319) rotate(-27) scale(1.37 .81)" opacity=".8"/>
+  <use xlink:href="#peak" transform="translate(578 289) rotate(22) scale(1 .86)" opacity=".68"/>
+  <use xlink:href="#peak" transform="translate(364 112) rotate(17) scale(1.17 .95)"/>
+  <path fill="url(#grid)" d="M0 0H560V280H0Z"/>
+  <path d="M-15 231C63 242 80 205 152 157S229 74 278 95L364 112" fill="none" stroke="#ffebce" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+  <g transform="translate(364 112)">
+    <circle r="75" fill="url(#heat)"/>
+    <circle r="54" fill="none" stroke="#ffb57a" stroke-width="2" stroke-dasharray="2 5"/>
+    <path d="M0-63v18M0 45v18M-63 0h18M45 0h18" stroke="#ffe0b7" stroke-width="3"/>
+    <circle r="35" fill="#76222a" stroke="#ffd099" stroke-width="3"/>
+    <path d="M-5 21C-25 15-19-3-12-10Q-13-2-8-1C0-11-2-18-4-24Q9-18 10-4L15-10C24 8 16 19 6 21Q13 13 3 2C4 7-8 10-5 21Z" fill="#ffdfaa"/>
+  </g>
+  <g transform="translate(152 157) rotate(13)">
+    <path d="M-28-28 28 28M-28 28 28-28" stroke="#24152b" stroke-width="16"/>
+    <path d="M-28-28 28 28M-28 28 28-28" stroke="#ffcf9c" stroke-width="8"/>
+    <use xlink:href="#rotor" x="-28" y="-28"/><use xlink:href="#rotor" x="28" y="28"/>
+    <use xlink:href="#rotor" x="28" y="-28"/><use xlink:href="#rotor" x="-28" y="28"/>
+    <rect x="-13" y="-21" width="26" height="42" rx="10" fill="#fff3de" stroke="#34182a" stroke-width="3"/>
+    <path d="M-7-5 0-13 7-5M-6 9H6" fill="none" stroke="#9c3c25" stroke-width="4"/>
+  </g>
+</svg>

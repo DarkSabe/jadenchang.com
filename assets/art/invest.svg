@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="560" viewBox="0 0 560 280">
+  <title>Simply Invest, a price trace and trading volume</title>
+  <defs>
+    <radialGradient id="sky" cx=".55" cy=".54" r=".68">
+      <stop stop-color="#0c334c"/><stop offset="1" stop-color="#070e22"/>
+    </radialGradient>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="#5cfff3" stop-opacity=".6"/>
+      <stop offset=".45" stop-color="#279cc3" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#144794" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ink">
+      <stop stop-color="#4a94ee"/><stop offset=".32" stop-color="#6ce5ff"/>
+      <stop offset=".65" stop-color="#f0ffff"/><stop offset=".84" stop-color="#63e6ff"/>
+      <stop offset="1" stop-color="#439bff"/>
+    </linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse" x="28" y="10">
+      <path d="M0 56V0H56" fill="none" stroke="#8bdbff" stroke-opacity=".23" stroke-width="1.4"/>
+      <path d="M0 5V0H5M56 51v5h-5" fill="none" stroke="#99eaff" stroke-opacity=".5" stroke-width="2"/>
+    </pattern>
+    <pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 0V6" stroke="#a1faff" stroke-opacity=".2" stroke-width="2"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <path id="trace" d="M-8 209 22 189 35 194 60 168 76 173 93 146 110 136 125 146 143 140 165 164 183 151 196 154 214 127 228 122 250 90 269 104 281 99 301 127 319 117 330 119 356 87 364 87 387 51 407 71 422 64 452 104 473 95 490 105 505 92 519 96 542 64 568 53V292H-8Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H560V280H0Z"/>
+  <path fill="url(#grid)" d="M0 0H560V280H0Z"/>
+  <g fill="none" stroke-linejoin="round">
+    <path d="M-8 211C51 212 88 159 127 165S192 174 236 137 302 150 359 109 422 103 464 116 527 93 568 89" stroke="#6d99fa" stroke-width="2" stroke-dasharray="5 6"/>
+    <use xlink:href="#trace" fill="url(#wash)"/>
+    <path d="M387 51 407 71 422 64 452 104 473 95 490 105 505 92 519 96 542 64 568 53V234H387Z" fill="url(#stripes)"/>
+    <path stroke="#9ef5ff" stroke-opacity=".65" stroke-dasharray="4 6" d="M0 51H560M387 0V280"/>
+    <g stroke="#5acff6" stroke-width="8" opacity=".55">
+      <path d="M3 234v-7m12 7v-12m12 12v-9m12 9v-16m12 16v-19m12 19v-29m12 29v-21m12 21v-9m12 9v-23m12 23v-35m12 35v-18m12 18v-13m12 13v-16m12 16v-8m12 8v-14m12 14v-25m12 25v-19m12 19v-12m12 12v-16m12 16v-29m12 29v-34m12 34v-50m12 50v-33m12 33v-25m12 25v-29m12 29v-13m12 13v-18m12 18v-20m12 20v-12m12 12v-21m12 21v-30m12 30v-24m12 24v-48m12 48v-63m12 63v-44m12 44v-21m12 21v-29m12 29v-23m12 23v-17m12 17v-9m12 9v-17m12 17v-14m12 14v-23m12 23v-16m12 16v-31m12 31v-40m12 40v-24"/>
+    </g>
+    <path stroke="#aefffc" stroke-width="8" d="M387 234v-63"/>
+    <use xlink:href="#trace" stroke="#36dfff" stroke-width="7" filter="url(#glow)" opacity=".7"/>
+    <use xlink:href="#trace" stroke="url(#ink)" stroke-width="3.8"/>
+    <circle cx="387" cy="51" r="20" stroke="#adffff" stroke-width="1.5" fill="#7fffff" fill-opacity=".17"/>
+    <circle cx="387" cy="51" r="9" fill="#f4ffff" stroke="#0a3c52" stroke-width="4"/>
+    <path stroke="#a1efff" stroke-width="2" opacity=".7" d="M0 250H560" stroke-dasharray="1 11"/>
+  </g>
+</svg>

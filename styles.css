@@ -299,3 +299,7 @@ a:hover .icon-back { transform: translateX(-3px); }
   .nav a[aria-current] { text-decoration: underline; }
   .monogram, .signature a { background: #070918; forced-color-adjust: none; }
 }
+
+.resume-note { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; padding: .7rem 1.2rem; border: 1px solid var(--violet); border-radius: 999px; background: #0d0b16; color: #fff; font-size: .95rem; transition: opacity .2s, transform .2s; z-index: 50; }
+.resume-note.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .resume-note { transition: none; } }

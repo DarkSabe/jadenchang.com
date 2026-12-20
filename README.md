@@ -8,7 +8,7 @@ For the 3D wings, serve this folder at the root of an HTTP or HTTPS server. The 
 
 ## Replace the résumé
 
-Replace `Jaden-Chang-Resume.pdf` next to `index.html`. Keep the filename and capitalization. The two homepage downloads and all three project headers point to that file. No HTML changes or rebuild are needed for a PDF swap. The on-page experience, skills and education are edited separately in `index.html`.
+The résumé is not published yet. Every résumé button (`data-resume`) only shows "Resume coming soon" and no PDF ships. To publish it later, add the PDF and point those links at it.
 
 ## Quick checks
 
